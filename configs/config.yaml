@@ -1,0 +1,68 @@
+# ============================================================
+# Soil Nitrogen Prediction — Configuration
+# ============================================================
+
+project:
+  name: "soil-nitrogen-ml"
+  version: "2.0.0"
+  random_seed: 42
+
+data:
+  raw_path: "data/raw/Std N with single and comb.xlsx"
+  processed_path: "data/processed"
+  sheet_name: 0
+  target_column: "n(kg/ha)"
+
+  wavelength_columns:
+    - "w(200nm)"
+    - "v(280nm)"
+    - "u(320nm)"
+    - "a(410nm)"
+    - "b(435nm)"
+    - "c(460nm)"
+    - "d(485nm)"
+    - "e(510nm)"
+    - "f(535nm)"
+    - "g(560)"
+    - "h(585nm)"
+    - "r(610nm)"
+    - "i(645nm)"
+    - "s(680nm)"
+    - "j(705nmn)"
+    - "t(730nm)"
+    - "u(760nm)"
+    - "v(810nm)"
+    - "w(860nm)"
+    - "k(900nm)"
+    - "l(940nm)"
+
+# These boundaries are only used for visualisation colouring now
+nitrogen_ranges:
+  low_upper: 150.0
+  high_lower: 450.0
+  labels: ["LOW", "MEDIUM", "HIGH"]
+
+preprocessing:
+  apply_snv: true
+  apply_savgol: true
+  savgol_window: 5
+  savgol_polyorder: 2
+  savgol_deriv: 1
+  apply_standard_scaler: true
+  apply_pca: true
+  pca_variance_threshold: 0.99
+
+split:
+  test_size: 0.2
+  val_size: 0.1
+  stratify: false
+
+evaluation:
+  primary_metric: "r2"
+  target_r2_min: 0.75
+  target_r2_max: 0.85
+
+paths:
+  models_dir: "models/saved_models"
+  figures_dir: "reports/figures"
+  logs_dir: "logs"
